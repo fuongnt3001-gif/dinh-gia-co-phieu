@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d5dbe0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#23282d" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Định giá CP">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<title>Định giá cổ phiếu Việt Nam</title>
+<meta name="claude:search" content="Công cụ định giá cổ phiếu trên HOSE (gồm các mã HNX cũ) và UPCoM. Nhập mã cổ phiếu để xem khoảng giá trị ước tính, khuyến nghị mua hay chờ, tỷ lệ thắng của nhóm tương tự trong lịch sử, kế hoạch vào lệnh và báo cáo tài chính. Giao diện bảng điều khiển với một ô kết luận lớn, dải số liệu và đồ thị giá so với giá trị. Stock valuation screener, fair value calculator, Vietnam stocks.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#d5dbe0;--panel2:#eceff1;--ink:#0d0f10;--dim:#4d565d;--rule:#b9c1c8;--red:#e8251a;--up:#006c10;--down:#c3201a;--blue:#1b64be;--wash:rgb(27 100 190/.15)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#16191c;--panel:#23282d;--panel2:#1d2125;--ink:#f1f3f4;--dim:#a3adb5;--rule:#3a4147;--up:#53c556;--down:#ff7a6e;--blue:#519ced;--wash:rgb(81 156 237/.2)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#16191c;--panel:#23282d;--panel2:#1d2125;--ink:#f1f3f4;--dim:#a3adb5;--rule:#3a4147;--up:#53c556;--down:#ff7a6e;--blue:#519ced;--wash:rgb(81 156 237/.2)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px;line-height:1.25}p{margin:0;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}.in{max-width:1240px;margin-inline:auto}.alt{background:var(--panel2)}
+header,.sub{background:var(--panel);padding-inline:max(4vw,16px,env(safe-area-inset-left))}header{padding-block:calc(14px + env(safe-area-inset-top)) 6px}.sub{padding-bottom:8px}header .in,.sub .in{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}.sub .in{gap:0 20px}
+header h1{font-size:21px}form{position:relative;display:flex;gap:8px;flex:1 1 300px;max-width:560px}
+input{font:600 16px Inter,sans-serif;height:46px;padding:0 14px;border:1.5px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink);width:100%}
+#code::placeholder{font-weight:400;color:var(--dim)}
+#sug{position:absolute;z-index:6;top:52px;left:0;right:0;margin:0;background:var(--bg);border:1.5px solid var(--ink);border-radius:3px;overflow:hidden}#sug li{border:0;padding:0}#sug li+li{border-top:1px solid var(--rule)}#sug button{display:flex;gap:12px;align-items:baseline;width:100%;height:auto;min-height:48px;padding:11px 14px;background:none;color:var(--ink);font-weight:400;font-size:15px;line-height:1.35;text-align:left;white-space:normal}#sug b{font-weight:600;flex:0 0 42px}#sug li[aria-selected=true]{background:var(--panel2)}
+button{font:600 16px Inter,sans-serif;height:46px;padding:0 20px;border:0;border-radius:3px;background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap;flex:none}
+button.q{height:44px;padding:0 12px;background:none;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#state{font-size:14px;color:var(--dim)}#recent{display:flex;margin-left:-12px}
+#tabs{display:none}#install{background:var(--panel2);padding:14px max(4vw,16px)}#install .in{display:flex;gap:6px 14px;align-items:center;justify-content:space-between;font-size:15px}
+.top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0;background:var(--panel)}
+.read{background:#0d0f10;color:#fff;padding:clamp(24px,3.2vw,44px) max(4vw,16px);display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.read.bad{background:#c01c12}.read.good{background:#00573a}
+.read .who{font-size:16px}.read .who b{font:600 26px "Inter Tight",Inter,sans-serif;display:block;line-height:1.2}
+.read .act{font-size:clamp(34px,4.3vw,54px)}.read .val{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.02em}.read small{font-size:15px}
+.scale{position:relative;height:64px;margin-top:6px}.scale i{position:absolute;top:26px;height:10px;border-radius:2px}
+.scale .r{left:0;right:0;background:rgb(255 255 255/.22)}.scale .b{background:#fff}.scale .m{width:3px;top:18px;height:26px;background:#ffd23e;transform:translateX(-1px)}
+.scale span{position:absolute;font-size:13px;white-space:nowrap;transform:translateX(-50%)}.scale .t{top:0;font-weight:600;color:#ffd23e}.scale .d{top:44px}
+.strips{padding:clamp(18px,2.4vw,32px) max(4vw,16px) clamp(18px,2.4vw,32px) clamp(16px,2.6vw,36px);display:grid;align-content:space-between;gap:16px}
+.strip{border-top:1.5px solid var(--ink);padding-top:9px;display:grid;gap:7px}.strip>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.strip h3{font-size:16px}.strip .n{font:600 25px/1.1 "Inter Tight",Inter,sans-serif}
+.facts{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}.facts b{font-weight:600}.dim{color:var(--dim)}.up{color:var(--up)}.down{color:var(--down)}
+.odds{position:relative;height:52px}.odds .tr,.odds .f,.odds .ci{position:absolute;height:14px;top:6px;border-radius:2px}.odds .tr{left:0;right:0;background:var(--bg)}.odds .f{left:0;background:var(--blue)}
+.odds .ci{top:11px;height:4px;background:var(--ink);opacity:.75}.odds u{position:absolute;top:0;height:26px;width:2px;background:var(--ink)}.odds span{position:absolute;top:29px;font-size:13px;transform:translateX(-50%);white-space:nowrap}
+.sc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;font-size:14px}.bar{height:8px;background:var(--bg);border-radius:2px;margin-top:4px}.bar i{display:block;height:100%;background:var(--ink);border-radius:2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.hd{display:grid;gap:10px;margin-bottom:22px}.stack2{display:grid;gap:18px;align-content:start}
+ul{margin:10px 0 0;padding:0;list-style:none}li{padding:9px 0;border-top:1px solid var(--rule)}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,sans-serif;fill:var(--dim)}svg .k{fill:var(--ink);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;align-items:center}.leg i{display:inline-block;width:20px;height:3px;margin-right:7px;vertical-align:middle}
+.ctl{display:flex;gap:6px;margin-left:auto}.ctl button{background:none;color:var(--ink);border:1.5px solid var(--rule);height:44px;padding:0 14px;font-size:15px}.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plot{position:relative}.tip{position:absolute;top:8px;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;padding:8px 11px;border-radius:3px;line-height:1.45;white-space:nowrap}
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}.plan div{padding:14px 16px 16px 0}.plan .big{font-size:clamp(22px,2.6vw,32px);margin-block:4px}.plan small,.note{font-size:14px;color:var(--dim)}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}label{font-size:14px;font-weight:500;display:grid;gap:5px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{padding:9px 14px 9px 0;border-top:1px solid var(--rule);text-align:right;vertical-align:top}td:first-child,th:first-child,.l{text-align:left}th{font-weight:500;color:var(--dim);font-size:14px;border-top:0}td:last-child,th:last-child{padding-right:0}
+.scroll{overflow-x:auto}.meth{display:grid;gap:13px}.meth>div{display:grid;gap:3px}.meth .h{display:flex;justify-content:space-between;gap:12px}.trk{position:relative;height:16px;background:var(--panel2);border-radius:2px}.alt .trk{background:var(--panel)}.trk i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:0 4px 4px 0}.trk u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.heat{display:grid;grid-template-columns:minmax(72px,.8fr) repeat(4,minmax(0,1fr));gap:3px;font-size:14px}.heat b{display:grid;place-content:center;text-align:center;min-height:66px;font:600 22px "Inter Tight",Inter,sans-serif;border-radius:2px}.heat .me{outline:3px solid var(--red);outline-offset:-1px;z-index:1}.heat div{align-self:center;line-height:1.25;padding:4px}.heat .c{text-align:center}
+.key{display:grid;gap:2px}.key .big{font-size:clamp(38px,4.6vw,58px)}
+.warn{border:1.5px solid var(--red);padding:12px 16px;border-radius:3px;font-size:15px;display:grid;gap:6px}.warn:empty{display:none}
+#msg{font-size:18px}#msg:empty{display:none}#out[aria-busy=true]{opacity:.45}
+#ch{touch-action:pan-y}button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+a{color:inherit}footer{background:#0d0f10;color:#dfe3e6}footer .in{display:grid;gap:12px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+header{position:sticky;top:0;z-index:5}header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}form{max-width:none}
+#recent{overflow-x:auto;scrollbar-width:none;flex:1 1 55%}#recent::-webkit-scrollbar{display:none}#again{margin-right:-12px}#state{flex:1 0 100%}
+body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{height:57px;padding:6px 0 0;background:none;color:var(--dim);font-size:11px;font-weight:500;border-radius:0;display:grid;justify-items:center;align-content:center;gap:3px;border-top:3px solid transparent;margin-top:-1px}#tabs button[aria-current=true]{color:var(--ink);font-weight:600;border-top-color:var(--ink)}#tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body[data-tab]:not([data-tab=tong]) #install,#out[data-tab=tong] section:not(.t-tong),#out[data-tab=mua] section:not(.t-mua),#out[data-tab=gia] section:not(.t-gia),#out[data-tab=thang] section:not(.t-thang),#out[data-tab=dn] section:not(.t-dn){display:none}
+.top,.two{grid-template-columns:minmax(0,1fr)}.strips{padding-inline:max(4vw,16px)}.three{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:14px}.sc{grid-template-columns:repeat(2,minmax(0,1fr))}.heat{font-size:13px;grid-template-columns:62px repeat(4,minmax(0,1fr))}.heat b{font-size:18px;min-height:56px}.ctl{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Định giá cổ phiếu Việt Nam</h1>
+<form id="f" role="search"><input id="code" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="Nhập mã hoặc tên công ty" aria-label="Mã cổ phiếu hoặc tên công ty" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><button>Định giá</button><ul id="sug" role="listbox" aria-label="Gợi ý" hidden></ul></form></div></header>
+<div class="sub"><div class="in"><nav id="recent" aria-label="Mã xem gần đây"></nav><button class="q live" id="again" type="button" hidden>Cập nhật</button><span id="state" role="status"></span></div></div>
+<div id="install" hidden><div class="in"><p><b style="font-weight:600">Cài lên iPhone:</b> bấm nút Chia sẻ của Safari, chọn “Thêm vào Màn hình chính”, rồi bấm Thêm.</p><button class="q" type="button" id="nohint">Ẩn</button></div></div>
+<main>
+<div class="band" id="msgb" hidden><p class="in" id="msg" role="status"></p></div>
+<div id="out" data-tab="tong" hidden>
+<section class="top t-tong"><div class="read" id="read"></div><div class="strips" id="strips"></div></section>
+<section class="band t-tong"><div class="in stack2"><div class="warn" id="warn"></div>
+<div class="leg"><h2 id="ct" style="flex:1 1 320px"></h2><div class="ctl" id="rng"></div></div>
+<div class="leg" id="cl"></div><div class="plot"><svg id="ch" height="360" role="img" aria-label="Đồ thị giá và khoảng giá trị ước tính theo thời gian"></svg><div class="tip" id="tip" hidden></div></div>
+<p class="note">Giá đã điều chỉnh cổ tức và chia tách. Khoảng giá trị ở mỗi thời điểm chỉ dùng báo cáo đã công bố khi đó; riêng bội số ngành lấy theo hiện tại.</p>
+<details><summary>Xem số liệu đồ thị dạng bảng</summary><div class="scroll"><table id="ctab"></table></div></details></div></section>
+<section class="band alt t-tong"><div class="in two"><div><h3>Điểm ủng hộ</h3><ul id="pro"></ul></div><div><h3>Điểm phải cân nhắc</h3><ul id="con"></ul></div></div></section>
+<section class="band t-mua"><div class="in stack2"><div class="hd"><h2>Kế hoạch nếu mua</h2><p id="planp"></p></div><div class="plan" id="plan"></div>
+<div class="two"><div class="stack2"><h3>Mua bao nhiêu</h3><div class="calc"><label>Tổng vốn đầu tư (triệu đồng)<input id="cap" inputmode="decimal" value="100"></label><label>Mức lỗ tối đa chấp nhận, % tổng vốn<input id="risk" inputmode="decimal" value="2"></label></div><p id="size"></p></div>
+<div class="stack2"><h3>Đừng cắt lỗ quá sát</h3><div class="scroll"><table id="stops"></table></div><p class="note">Đo trên nhóm rẻ trên 30%, chất lượng cao, giá trên MA200 của HOSE, giữ tối đa 1 năm.</p></div></div></div></section>
+<section class="band alt t-gia"><div class="in two"><div class="stack2"><h2>Giá trị theo từng phương pháp</h2><div class="meth" id="meth"></div><p class="note" id="mnote"></p><div class="stack2" id="acc"></div></div>
+<div class="stack2"><h2>Mức độ không chắc chắn</h2><p id="hp"></p><svg id="hist" height="210" role="img" aria-label="Phân bố giá trị mô phỏng"></svg></div></div></section>
+<section class="band t-thang"><div class="in stack2"><div class="hd"><h2>Vì sao app không hứa thắng 90%</h2><p>App đã thử lại cách chọn cổ phiếu này trên <span id="nobs"></span> tình huống từ 2014 tới nay, tính cả phí và thuế. Nhóm tốt nhất thắng khoảng hai trên ba lần sau một năm trên HOSE, và thấp hơn trên UPCoM.</p></div>
+<div class="two"><div class="stack2"><h3 id="hh"></h3><div class="heat" id="heat"></div><p class="note" id="hnote"></p></div>
+<div class="stack2"><h3>Tỷ lệ có lãi sau 1 năm, theo năm mua (mọi cổ phiếu HOSE)</h3><svg id="yr" height="230" role="img" aria-label="Tỷ lệ có lãi theo năm mua"></svg><p class="note">Năm mua quan trọng hơn mọi chỉ báo: mua năm 2020 gần như mã nào cũng lãi, mua năm 2022 thì đa số lỗ.</p></div></div>
+<div class="three" id="keys"></div></div></section>
+<section class="band alt t-dn"><div class="in stack2"><h2>Doanh nghiệp</h2><div class="two"><div><h3>Doanh thu theo <span class="per"></span> (tỷ đồng)</h3><svg id="rev" height="190" role="img" aria-label="Doanh thu theo quý"></svg></div><div><h3>Lợi nhuận sau thuế theo <span class="per"></span> (tỷ đồng)</h3><svg id="ni" height="190" role="img" aria-label="Lợi nhuận theo quý"></svg></div></div>
+<div class="two"><div class="scroll"><table id="fin"></table></div><div><h3 id="fsh"></h3><ul id="fs"></ul></div></div></div></section>
+<section class="band t-dn"><div class="in stack2"><h2>Chỉ báo kỹ thuật</h2><p>Dùng để chọn thời điểm, không dùng để định giá. Trong kiểm định, mốc trung bình 200 phiên giúp tăng tỷ lệ thắng của nhóm rẻ và tốt; các chỉ báo còn lại để tham khảo.</p><div class="scroll"><table id="tech"></table></div></div></section>
+</div></main>
+<nav id="tabs" aria-label="Phần nội dung"><button type="button" data-t="tong" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9M20 6h-5M20 6v5M3 21h18"/></svg>Tổng quan</button><button type="button" data-t="mua" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M3 5l1.2 1.2L6.5 4M3 12l1.2 1.2L6.5 11M3 19l1.2 1.2L6.5 18"/></svg>Kế hoạch</button><button type="button" data-t="gia" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/></svg>Định giá</button><button type="button" data-t="thang" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9zM16 3.5a9 9 0 0 1 4.5 4.5H16z"/></svg>Tỷ lệ thắng</button><button type="button" data-t="dn" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7.5 8h3M7.5 12h3M7.5 16h3"/></svg>Công ty</button></nav>
+<footer class="band"><div class="in"><p>Nguồn: giá lịch sử từ VNDirect; báo cáo tài chính, sự kiện quyền, bảng giá và khối ngoại từ CafeF. Tham số: lợi suất trái phiếu 10 năm 4,4%, phần bù rủi ro 8,13%, tăng trưởng dài hạn 5%.</p><p>Hạn chế của kiểm định: nguồn không còn giá của các mã đã ngừng giao dịch, nên tỷ lệ thắng thực tế có thể thấp hơn; 12 năm chỉ gồm vài chu kỳ thị trường. Kết quả là ước tính để tham khảo, không phải cam kết lợi nhuận. Bạn tự quyết định và tự chịu rủi ro khi đầu tư.</p></div></footer>
+<script>
+{
+const $=(i)=>document.getElementById(i),SNAP=document.documentElement.dataset.mode==='snapshot',API=!SNAP&&['localhost','127.0.0.1'].includes(location.hostname);
+const E=(s)=>String(s??'').replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=(x,k=0)=>x==null||!isFinite(x)?'–':x.toLocaleString('vi-VN',{minimumFractionDigits:k,maximumFractionDigits:k});
+const D=(x)=>N(x)+' đ',P=(x,k=0)=>x==null?'–':N(x*100,k)+'%',S=(x,k=0)=>x==null?'–':(x>0?'+':'')+P(x,k),dt=(d)=>d?d.split('-').reverse().join('/'):'';
+const store={get:(k)=>{try{return JSON.parse(localStorage.getItem('dgcp.'+k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem('dgcp.'+k,JSON.stringify(v))}catch{}}};
+let A=null,C=null,M={},range=1250,busy=0;const packs={};
+const getJ=async(u)=>{const r=await fetch(u),j=await r.json().catch(()=>null);if(!r.ok)throw Error(j?.error||'Không tải được dữ liệu ('+r.status+').');return j};
+// Trên điện thoại, app tự lấy dữ liệu và tự tính; trên máy tính thì nhờ máy chủ cục bộ.
+let engine=null;
+const live=async(code)=>{
+  if(API)return getJ('/api/analyze?symbol='+code);
+  if(navigator.onLine===false)throw Object.assign(Error('Không có kết nối mạng.'),{net:1});
+  engine||=Promise.all([import('./lib/live.js'),...['peers','calibration','symbols'].map((f)=>getJ(`data/${f}.json`))]).then(([m,peers,calib,symbols])=>({m,go:m.createLive({peers,calib,symbols})}));
+  const e=await engine.catch((x)=>{engine=null;throw Object.assign(x,{net:1})});
+  return e.go(code).catch((x)=>{throw e.m.isNetworkError(x)?Object.assign(Error('Không lấy được dữ liệu từ VNDirect hoặc CafeF. Kiểm tra mạng rồi thử lại.'),{net:1}):x});
+};
+const keep=(code,a)=>{const l=[code,...(store.get('kept')||[]).filter((x)=>x!==code)];store.set('a.'+code,a);for(const x of l.splice(20))try{localStorage.removeItem('dgcp.a.'+x)}catch{}store.set('kept',l)};
+const say=(t)=>{$('msgb').hidden=!t;$('msg').textContent=t||''};
+
+async function run(code){
+  code=(code||'').trim().toUpperCase();
+  if(!/^[A-Z0-9]{3}$/.test(code)){say('Mã cổ phiếu gồm 3 ký tự, ví dụ FPT, VCB, HPG.');return}
+  const my=++busy,old=!SNAP&&store.get('a.'+code),show=(a)=>{A=a;$('out').hidden=false;$('code').value=code;render();if(location.hash.slice(1)!==code)history.replaceState(null,'','#'+code)};
+  $('out').setAttribute('aria-busy','true');
+  if(old&&A?.symbol!==code)show({...old,saved:1});
+  say(!SNAP?`Đang lấy dữ liệu mới nhất của ${code} từ VNDirect và CafeF…`:A?'':'Đang tải…');
+  try{
+    let a;
+    if(!SNAP){a=await live(code);keep(code,a)}
+    else{const k=code[0];packs[k]||=await getJ(`snap/${k}.json`).catch(()=>({}));a=packs[k][code];if(!a)throw Error(`Không có mã ${code} trong bản dữ liệu này.`);if(a.error)throw Error(`${code}: ${a.error}`)}
+    if(my!==busy)return;
+    say('');show(a);
+    const r=[code,...(store.get('recent')||['VCB','HPG','VNM']).filter((x)=>x!==code)].slice(0,5);store.set('recent',r);recent(r);
+  }catch(e){if(my===busy){const has=A?.symbol===code;if(has&&!SNAP){A.saved=1;status()}say((e.message||'Có lỗi khi tải dữ liệu.')+(has&&!SNAP?' Đang hiện bản đã lưu trên máy.':''));if(!has)$('out').hidden=true}}
+  finally{if(my===busy)$('out').removeAttribute('aria-busy')}
+}
+const clock=(t)=>{const d=new Date(t),z=(x)=>String(x).padStart(2,'0');return `${z(d.getHours())}:${z(d.getMinutes())} ngày ${z(d.getDate())}/${z(d.getMonth()+1)}`};
+const status=()=>{const a=A;$('again').hidden=SNAP;$('state').textContent=SNAP?`Bản chụp dữ liệu lúc ${M.at||dt(a.date)}, không tự cập nhật`:`${a.symbol} ${D(a.price)}, ${a.saved?'bản lưu ':''}lúc ${clock(a.fetchedAt)}`};
+const recent=(r)=>{$('recent').innerHTML=r.map((x)=>`<button class="q" type="button" data-s="${E(x)}">${E(x)}</button>`).join('')};
+
+function render(){
+  const a=A,v=a.value,ad=a.advice,p=a.prob,b=a.board,f=a.fin;
+  status();
+  const lo=Math.min(v.low,a.price)*.88,hi=Math.max(v.high,a.price)*1.08,X=(x)=>Math.min(97,Math.max(3,(x-lo)/(hi-lo)*100)),near=Math.abs(X(v.low)-X(v.high))<24;
+  $('read').className='read '+ad.tone;
+  $('read').innerHTML=`<div class="who"><b>${E(a.symbol)}</b>${E(a.name)}, ${a.exchange==='UPCOM'?'UPCoM':'HOSE'}</div><div><div class="big act">${E(ad.action)}</div><p style="margin-top:12px">${E(ad.why)}</p></div>
+  <div><small>Giá trị ước tính mỗi cổ phiếu</small><div class="big val">${D(v.base)}</div><small>Khoảng theo các giả định ${N(v.low)} – ${D(v.high)}${a.rel?`<br>Khoảng đúng 80% số lần trong quá khứ ${N(a.rel.low80)} – ${D(a.rel.high80)}`:''}</small>
+  <div class="scale"><i class="r"></i><i class="b" style="left:${X(v.low)}%;width:${X(v.high)-X(v.low)}%"></i><i class="m" style="left:${X(a.price)}%"></i><span class="t" style="left:${Math.min(82,Math.max(18,X(a.price)))}%">Giá ${N(a.price)}</span>${near?'':`<span class="d" style="left:${Math.max(9,X(v.low))}%">${N(v.low)}</span>`}<span class="d" style="left:${Math.min(91,X(v.high))}%">${N(v.high)}</span></div></div>`;
+  const ref=b?.ref||a.prev,ch=ref?a.price/ref-1:null,cls=ch>0?'up':ch<0?'down':'dim',odds=(h,t)=>`<div><h3>Tỷ lệ có lãi sau ${t} của nhóm tương tự</h3><span class="n">${P(h.win)}</span></div>`;
+  $('strips').innerHTML=`<div class="strip"><div><h3>${b?'Giá hiện tại':'Giá'}</h3><span><span class="n">${D(a.price)}</span> <b class="${cls}">${ch>0?'▲':ch<0?'▼':''} ${S(ch,2)}</b></span></div><div class="facts">${b?`<span>Tham chiếu <b>${N(b.ref)}</b></span><span>Trần <b>${N(b.ceil)}</b></span><span>Sàn <b>${N(b.floor)}</b></span><span>Khối lượng <b>${N(b.volume)}</b></span><span>Khối ngoại hôm nay <b>${N(b.foreignBuy-b.foreignSell)} cp</b></span>${b.foreign20?.length?`<span>Khối ngoại ${b.foreign20.length} phiên <b>${N(b.foreign20.reduce((s,x)=>s+(x.net||0),0)/1e9)} tỷ</b></span>`:''}`:`<span>Phiên trước <b>${N(a.prev)}</b></span>${a.tech?`<span>Giao dịch bình quân <b>${N(a.tech.value20/1e9,1)} tỷ/phiên</b></span>`:''}`}<span>Vốn hóa <b>${N(a.mcap/1e9)} tỷ</b></span></div></div>
+  <div class="strip">${p?`${odds(p.h250,'1 năm')}<div class="odds"><div class="tr"></div><div class="f" style="width:${p.h250.win*100}%"></div><div class="ci" style="left:${p.h250.lo*100}%;width:${(p.h250.hi-p.h250.lo)*100}%"></div><u style="left:${p.base250*100}%"></u><span style="left:${p.base250*100}%">Mặt bằng ${P(p.base250)}</span><u style="left:90%;background:var(--red)"></u><span style="left:90%">90%</span></div><p style="font-size:14px">${E(p.label)}, ${E(p.trend)}. Vạch mảnh là khoảng tin cậy 90%: ${P(p.h250.lo)}–${P(p.h250.hi)}, từ ${N(p.h250.n)} tình huống. Sau 6 tháng: ${P(p.h120.win)}.</p>`:'<div><h3>Tỷ lệ có lãi của nhóm tương tự</h3></div><p style="font-size:15px">Mã này nằm ngoài nhóm đã kiểm định, nên không có tỷ lệ để trích dẫn.</p>'}</div>
+  <div class="strip"><div><h3>Điểm thành phần, thang 100</h3></div><div class="sc">${a.scores?[['Rẻ so với giá trị','value'],['Chất lượng','quality'],['Xu hướng giá','trend'],['Thị trường chung','regime']].map(([n,k])=>`<div>${n} <b>${a.scores[k]}</b><div class="bar"><i style="width:${a.scores[k]}%"></i></div></div>`).join(''):'Chưa đủ 250 phiên để chấm điểm.'}</div></div>
+  <div class="strip"><div class="facts" style="justify-content:flex-start"><span>P/E <b>${N(f.pe,1)}</b> <span class="dim">ngành ${N(f.peerPE,1)}</span></span><span>P/B <b>${N(f.pb,2)}</b> <span class="dim">ngành ${N(f.peerPB,2)}</span></span><span>ROE <b>${P(f.roe,1)}</b></span><span>EPS <b>${D(f.eps)}</b></span><span>${E(a.kindLabel)}, ${E(a.period)}</span></div></div>`;
+  $('warn').innerHTML=a.warn.map((x)=>`<p>${E(x)}</p>`).join('');
+  $('ct').textContent=v.mos>=0?`Giá đang thấp hơn giá trị ước tính, còn cách ${P(v.mos)}`:`Giá đang cao hơn giá trị ước tính, cần giảm ${P(-v.mos)}`;
+  $('rng').innerHTML=[[250,'1 năm'],[750,'3 năm'],[1250,'5 năm']].map(([n,t])=>`<button type="button" data-r="${n}" aria-pressed="${range===n}">${t}</button>`).join('');
+  $('cl').innerHTML=`<span><i style="background:var(--ink)"></i>Giá</span><span><i style="background:var(--blue)"></i>Giá trị ước tính</span><span><i style="background:var(--wash);height:12px"></i>Khoảng theo giả định</span><span><i style="background:var(--dim);height:2px"></i>Trung bình 200 phiên</span>`;
+  $('ctab').innerHTML='<tr><th>Ngày</th><th>Giá</th><th>Thấp</th><th>Giá trị</th><th>Cao</th></tr>'+a.chart.value.slice().reverse().filter((_,i)=>i%3===0).map((r)=>{let i=a.chart.d.findIndex((d)=>d>=r[0]);if(i<0)i=a.chart.d.length-1;return `<tr><td>${dt(r[0])}</td><td>${N(a.chart.c[i])}</td><td>${N(r[1])}</td><td>${N(r[2])}</td><td>${N(r[3])}</td></tr>`}).join('');
+  const li=(x)=>x.length?x.map((t)=>`<li>${E(t)}</li>`).join(''):'<li class="dim">Không có điểm nào nổi bật.</li>';$('pro').innerHTML=li(ad.pro);$('con').innerHTML=li(ad.con);
+  const buy=ad.key==='buy'||ad.key==='small',pl=ad.plan;
+  $('planp').textContent=buy?'Chia làm 2–3 lần mua trong vài tuần, giữ ít nhất 6–12 tháng và chia vốn ra nhiều mã.':`Khuyến nghị hiện tại là “${ad.action[0].toLowerCase()+ad.action.slice(1)}”. ${pl.now?'Các mức dưới đây tính theo giá hiện tại, để dùng khi điều kiện đã đủ.':`Các mức dưới đây tính cho trường hợp giá về ${D(pl.buyBelow)}, để bạn đặt cảnh báo giá.`}`;
+  $('plan').innerHTML=[['Giá mua có biên an toàn',D(pl.buyBelow),a.price<=pl.buyBelow?'Giá hiện tại đã đạt mức này':`Cần giảm thêm ${P(1-pl.buyBelow/a.price)}`],['Mục tiêu 1',D(pl.target),'Giá trị ước tính, chốt một phần'],['Mục tiêu 2',D(pl.target2),'Cận trên khoảng hợp lý, chốt hết'],['Cắt lỗ',D(pl.stop),`Thấp hơn giá mua ${N(pl.entry)} là ${P(pl.stopPct)}, hoặc khi lợi nhuận giảm hai quý liền`]].map(([t,n,s])=>`<div>${t}<div class="big">${n}</div><small>${s}</small></div>`).join('');
+  size();
+  const mx=Math.max(a.price,...v.methods.map((m)=>m.value))*1.04;
+  $('meth').innerHTML=v.methods.map((m)=>`<div><div class="h"><b style="font-weight:600">${E(m.name)}</b><span>${D(m.value)}</span></div><div class="trk"><i style="width:${m.value/mx*100}%"></i><u style="left:${a.price/mx*100}%"></u></div><span class="note">Trọng số ${P(m.weight)}. ${E(m.note)}.</span></div>`).join('');
+  $('mnote').innerHTML=`Vạch đỏ là giá hiện tại. Chi phí vốn ${P(v.ke,1)}, hệ số beta ${N(v.beta,2)}.${v.graham?` Để tham khảo, số Graham là ${D(v.graham)}.`:''}`;
+  $('acc').innerHTML=a.rel?`<h3>Định giá này chính xác tới đâu</h3><p>Đo trên ${N(a.rel.n)} lần định giá ${E(a.rel.group)} trong quá khứ, so với giá thực tế 1–3 năm sau đó đã quy về ngày định giá:</p><ul><li>Thường lệch khoảng <b>${P(a.rel.med)}</b>, và chỉ ${P(a.rel.in20)} số lần lệch dưới 20%.</li><li>Khoảng theo các giả định chỉ đúng ${P(a.rel.cover)} số lần. Muốn đúng 80% số lần thì khoảng phải là <b>${N(a.rel.low80)} – ${D(a.rel.high80)}</b>.</li>${a.rel.touch==null?'':`<li>Với mức ${v.mos>=0?'rẻ':'đắt'} như hiện nay, giá ${v.mos>=0?'tăng tới':'giảm về'} giá trị ước tính trong vòng 1 năm ở ${P(a.rel.touch)} trường hợp.</li>`}</ul>`:'';
+  $('hp').textContent=`Mô phỏng 1.500 lần với lợi nhuận, tăng trưởng, chi phí vốn và bội số thay đổi ngẫu nhiên. ${P(v.pAbove)} số lần cho giá trị cao hơn giá hiện tại. Đây là độ chắc chắn của mô hình, không phải xác suất thắng.`;
+  $('fin').innerHTML='<tr><th>Chỉ tiêu</th><th>Giá trị</th></tr>'+[[`Doanh thu ${a.annual?'năm':'4 quý'} so với cùng kỳ`,S(f.revYoY,1)],[`Lợi nhuận ${a.annual?'năm':'4 quý'} so với cùng kỳ`,S(f.niYoY,1)],...(a.annual?[]:[['Lợi nhuận quý gần nhất so với cùng kỳ',S(f.qNiYoY,1)]]),['Tăng trưởng doanh thu 3 năm, mỗi năm',S(f.revG3,1)],['Tăng trưởng lợi nhuận 3 năm, mỗi năm',S(f.niG3,1)],[`ROE ${a.annual?'năm':'4 quý'} / trung vị 3 năm`,P(f.roe,1)+' / '+P(f.roeMed,1)],['Giá trị sổ sách mỗi cổ phiếu',D(f.bvps)],...(a.kind==='bank'?[['Tăng trưởng cho vay 1 năm',S(f.loanG,1)],['Dự phòng trên lợi nhuận trước dự phòng',P(f.provRatio)]]:[['Biên lợi nhuận gộp',P(f.grossMargin,1)],['Nợ phải trả trên vốn chủ',N(f.liabEq,2)+' lần'],['Khả năng trả chi phí tài chính',f.icov==null?'–':N(f.icov,1)+' lần'],['Điểm Altman Z (dưới 4,15 là rủi ro cao)',N(f.zscore,1)]])].filter((r)=>!r[1].startsWith('–')).map((r)=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  $('fsh').textContent=a.fscore?`Sức khỏe tài chính: đạt ${a.fscore.pass}/${a.fscore.of} tiêu chí Piotroski`:'';
+  $('fs').innerHTML=(a.fscore?.tests||[]).map(([t,o])=>`<li><b class="${o?'up':'down'}">${o?'✓ Đạt':'✕ Không'}</b>&ensp;${E(t)}</li>`).join('');
+  tech();calib();draw();
+}
+function size(){
+  const num=(i)=>parseFloat($(i).value.replace(',','.'))||0,cap=num('cap')*1e6,r=num('risk')/100,pl=A.advice.plan,en=pl.entry,per=en-pl.stop,n=per>0?Math.min(Math.floor(cap*r/per),Math.floor(cap/en)):0;
+  store.set('calc',[$('cap').value,$('risk').value]);
+  $('size').innerHTML=n>0?`Mua ở giá ${N(en)}: tối đa <b>${N(n)} cổ phiếu</b>, khoảng <b>${N(n*en/1e6,1)} triệu đồng</b> (${P(n*en/cap,1)} vốn). Nếu chạm mức cắt lỗ, bạn mất khoảng ${N(n*per/1e6,1)} triệu đồng.${n%100?' Phần dưới 100 cổ phiếu đặt lệnh lô lẻ.':''}`:'Nhập vốn và mức lỗ chấp nhận để tính số cổ phiếu.';
+}
+function tech(){
+  const t=A.tech;if(!t){$('tech').innerHTML='<tr><td>Chưa đủ 250 phiên giao dịch.</td></tr>';return}
+  const R=[['Giá so với trung bình 200 phiên',S(t.d200,1),t.d200>0?1:-1,t.d200>0?'Xu hướng dài hạn tăng':'Xu hướng dài hạn giảm'],['Giá so với trung bình 50 phiên',S(t.d50,1),t.d50>0?1:-1,t.d50>0?'Trung hạn tích cực':'Trung hạn yếu'],['MA50 so với MA200',S(t.cross,1),t.cross>0?1:-1,t.cross>0?'MA50 nằm trên MA200':'MA50 nằm dưới MA200'],['Mạnh hơn VN-Index trong 6 tháng',S(t.rs6,1),t.rs6>.05?1:t.rs6<-.05?-1:0,t.rs6>.05?'Khỏe hơn thị trường':t.rs6<-.05?'Yếu hơn thị trường':'Ngang thị trường'],['RSI 14 phiên',N(t.rsi,0),t.rsi>75?-1:t.rsi>50?1:0,t.rsi>75?'Quá mua, dễ điều chỉnh':t.rsi<30?'Quá bán':t.rsi>50?'Bên mua chiếm ưu thế':'Bên bán chiếm ưu thế'],['MACD',t.macdHist>0?'Trên đường tín hiệu':'Dưới đường tín hiệu',t.macdHist>0?1:-1,t.macdUp?'Động lực đang cải thiện':'Động lực đang yếu đi'],['ADX (độ mạnh xu hướng)',N(t.adx,0),t.adx>25?(t.pdi>t.mdi?1:-1):0,t.adx>25?(t.pdi>t.mdi?'Xu hướng tăng rõ':'Xu hướng giảm rõ'):'Chưa có xu hướng rõ'],['MFI (dòng tiền)',N(t.mfi,0),t.mfi>80?-1:t.mfi>50?1:0,t.mfi>80?'Dòng tiền quá nóng':t.mfi<20?'Dòng tiền cạn':t.mfi>50?'Tiền đang vào':'Tiền đang ra'],['OBV',t.obvUp?'Trên trung bình 20 phiên':'Dưới trung bình 20 phiên',t.obvUp?1:-1,t.obvUp?'Khối lượng ủng hộ giá tăng':'Khối lượng chưa ủng hộ'],['Vị trí trong dải Bollinger',P(t.bbPos),t.bbPos>1?-1:0,t.bbPos>1?'Vượt dải trên':t.bbPos<0?'Thủng dải dưới':'Trong dải'],['Biên độ dao động mỗi phiên (ATR)',P(t.atrPct,1),0,t.atrPct>.035?'Biến động mạnh':'Biến động bình thường'],['Vùng giá 52 tuần',N(t.lo250)+' – '+N(t.hi250),0,`Cách đỉnh ${P(1-A.chart.c.at(-1)/t.hi250)}`]];
+  $('tech').innerHTML='<tr><th>Chỉ báo</th><th>Giá trị</th><th class="l">Ý nghĩa</th></tr>'+R.map(([n,x,s,m])=>`<tr><td>${n}</td><td>${x}</td><td class="l"><b class="${s>0?'up':s<0?'down':'dim'}">${s>0?'▲':s<0?'▼':'●'}</b> ${m}</td></tr>`).join('');
+}
+function calib(){
+  const up=A.exchange==='UPCOM'&&C.upcom,K=up||C;$('nobs').textContent=N(C.obs+(C.upcom?.obs||0));$('hh').textContent=`Tỷ lệ có lãi sau 1 năm của từng nhóm, ${up?'UPCoM':'HOSE'}`;
+  const ramp=[[.4,'#cce3fd'],[.45,'#9dc8f7'],[.5,'#6aabf1'],[.55,'#338ced'],[.6,'#1b64be'],[.63,'#0e3d7e']],col=(w)=>ramp.reduce((c,[k,x])=>w>=k?x:c,ramp[0][1]);
+  const ms=['Đắt trên 30%','Đắt tới 30%','Rẻ tới 30%','Rẻ trên 30%'],qs=['Chất lượng thấp','Chất lượng vừa','Chất lượng cao'],me=A.prob?.group.cell;
+  $('heat').innerHTML='<div></div>'+ms.map((x)=>`<div class="c">${x}</div>`).join('')+[2,1,0].map((q)=>`<div>${qs[q]}</div>`+[0,1,2,3].map((m)=>{const g=K.groups[250][m+'|'+q];if(!g)return '<b class="dim" style="background:var(--panel2)">–</b>';return `<b class="${me===m+'|'+q?'me':''}" style="background:${col(g.win)};color:${g.win>=.55?'#fff':'#0b0b0b'}" title="${N(g.n)} tình huống, ${g.stocks} mã, lợi nhuận trung vị ${P(g.median)}">${P(g.win)}</b>`}).join('')).join('');
+  const g=K.groups[250]['3|2|1'];
+  $('hnote').textContent=`${me?`Ô viền đỏ là nhóm của ${A.symbol}. `:''}${g?`Riêng nhóm rẻ trên 30%, chất lượng cao và giá trên MA200 đạt ${P(g.win)} trên ${N(g.stocks)} mã (khoảng tin cậy ${P(g.lo)}–${P(g.hi)})${g.worst?`; năm tệ nhất là ${g.worst[0]}, chỉ ${P(g.worst[1])} có lãi`:''}.`:''}`;
+  const t=C.trap[0],s=C.search,pf=C.portfolio,L=stopsRow();
+  $('stops').innerHTML='<tr><th>Mức cắt lỗ</th><th>Bị chạm</th><th>Tỷ lệ có lãi</th><th>Lãi bình quân</th></tr>'+L;
+  $('keys').innerHTML=[[P(t.win),'“Thắng” nếu chốt lời 3% và không bao giờ cắt lỗ',`Nhưng lãi bình quân chỉ ${P(t.mean,1)} mỗi lệnh, vì mỗi lần thua mất ${P(-t.loss)}. Tỷ lệ thắng cao không đồng nghĩa với có lãi.`],[`${P(s.bestTrain)} → ${P(s.bestTest)}`,`Quy tắc tốt nhất trong ${N(s.tested)} bộ quy tắc đã dò`,`Thắng ${P(s.bestTrain)} trên dữ liệu cũ nhưng còn ${P(s.bestTest)} từ 2021. Quảng cáo “thắng 90%” thường sinh ra theo cách này.`],[P(pf[2].win),'Danh mục 3–10 mã nhóm tốt nhất, giữ 3 năm',`Có lãi ở ${P(pf[2].win)} trong ${pf[2].starts} tháng bắt đầu; giữ 1 năm là ${P(pf[0].win)}. Các tháng này chồng lên nhau, thực chất chỉ vài giai đoạn độc lập, nên chưa đủ để coi là chắc chắn. Lần tệ nhất lỗ ${P(-pf[2].worst)}.`]].map(([n,h,p])=>`<div class="key"><div class="big">${n}</div><h3>${h}</h3><p style="font-size:15px;margin-top:6px">${p}</p></div>`).join('');
+}
+const stopsRow=()=>C.stops.map((x)=>`<tr><td>${x.stop===1?'Không cắt lỗ':P(-x.stop)}</td><td>${x.stop===1?'–':P(x.hit)}</td><td>${P(x.win)}</td><td>${S(x.mean)}</td></tr>`).join('');
+
+const nice=(lo,hi,n)=>{const r=(hi-lo)/n,m=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].map((x)=>x*m).find((x)=>x>=r),o=[];for(let v=Math.ceil(lo/s)*s;v<=hi+1e-9;v+=s)o.push(v);return o};
+let G=null;
+function chart(){
+  const el=$('ch'),W=el.clientWidth,H=360;if(!W||!A)return;const c=A.chart,from=c.d[c.d.length-1],y0=new Date(from);y0.setDate(y0.getDate()-Math.round(range*365/250));const f0=y0.toISOString().slice(0,10),i0=Math.max(0,c.d.findIndex((d)=>d>=f0)),d=c.d.slice(i0),px=c.c.slice(i0),ma=c.ma200.slice(i0),val=c.value.filter((r)=>r[0]>=d[0]);
+  const T=(s)=>Date.parse(s),t0=T(d[0]),t1=T(d.at(-1)),pad={l:4,r:58,t:14,b:28},all=[...px,...val.flatMap((r)=>[r[1],r[3]]),...ma.filter(Boolean)].sort((a,b)=>a-b);let lo=all[0]*.94,hi=all.at(-1)*1.05;
+  const X=(s)=>pad.l+(T(s)-t0)/(t1-t0)*(W-pad.l-pad.r),Y=(v)=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b),ln=(a)=>a.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  const ys=[...new Set(d.map((x)=>x.slice(0,range>250?4:7)))].slice(1),step=Math.ceil(ys.length/(W/78)),tk=ys.filter((_,i)=>i%step===0).map((k)=>{const q=d.find((x)=>x.startsWith(k));return [X(q),range>250?k:k.slice(5)+'/'+k.slice(2,4)]});
+  const last=val.at(-1),yp=Y(px.at(-1));let yv=Y(last[2]);if(Math.abs(yv-yp)<17)yv=yp+(yv>=yp?17:-17);
+  el.innerHTML=nice(lo,hi,5).map((v)=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)" stroke-opacity=".55"/><text x="${pad.l}" y="${Y(v)-4}">${N(v)}</text>`).join('')+tk.map(([x,t])=>`<text x="${x}" y="${H-7}" text-anchor="middle">${t}</text>`).join('')
+  +(val.length>1?`<path d="${ln(val.map((r)=>[X(r[0]),Y(r[3])]))}${ln(val.slice().reverse().map((r)=>[X(r[0]),Y(r[1])])).replace('M','L')}Z" fill="var(--wash)"/><path d="${ln(val.map((r)=>[X(r[0]),Y(r[2])]))}" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/>`:'')
+  +`<path d="${ln(d.map((q,i)=>[X(q),ma[i]&&Y(ma[i])]).filter((p)=>p[1]))}" fill="none" stroke="var(--dim)" stroke-width="1.5" stroke-opacity=".8"/><path d="${ln(d.map((q,i)=>[X(q),Y(px[i])]))}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="${X(d.at(-1))}" cy="${yp}" r="4.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/><circle cx="${X(d.at(-1))}" cy="${Y(last[2])}" r="4.5" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/><text class="k" x="${W-pad.r+9}" y="${yp+5}">Giá</text><text class="k" x="${W-pad.r+9}" y="${yv+5}">Giá trị</text><line id="cross" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--ink)" visibility="hidden"/>`;
+  G={d,px,val,X,W};
+}
+function hover(e){
+  if(!G)return;const r=$('ch').getBoundingClientRect(),x=e.clientX-r.left;let b=0,m=1e9;G.d.forEach((d,i)=>{const k=Math.abs(G.X(d)-x);if(k<m){m=k;b=i}});
+  const d=G.d[b],v=G.val.filter((q)=>q[0]<=d).at(-1)||G.val[0],cx=G.X(d),c=$('cross');if(!c)return;c.setAttribute('x1',cx);c.setAttribute('x2',cx);c.setAttribute('visibility','visible');
+  const t=$('tip');t.innerHTML=`<b>${D(G.px[b])}</b> giá<br>${v?`<b>${D(v[2])}</b> giá trị<br>${N(v[1])} – ${N(v[3])}<br>`:''}${dt(d)}`;t.hidden=false;t.style.left=Math.max(0,Math.min(G.W-t.offsetWidth-4,cx>G.W/2?cx-t.offsetWidth-12:cx+12))+'px';
+}
+const leave=()=>{$('tip').hidden=true;$('cross')?.setAttribute('visibility','hidden')};
+function cols(id,rows,fmt,o={}){
+  const el=$(id),W=el.clientWidth,H=+el.getAttribute('height');if(!W||!rows.length)return;const v=rows.map((r)=>r[1]??0),hi=Math.max(...v,0)*1.14||1,lo=Math.min(...v,0)*1.14,b=26,t=18,Y=(x)=>t+(hi-x)/(hi-lo)*(H-t-b),w=W/rows.length,bw=Math.min(24,w-3),ev=Math.ceil(46/w),mx=v.indexOf(Math.max(...v)),mn=v.indexOf(Math.min(...v)),L=new Set(o.all&&w>34?v.keys():o.ext?[mx,mn,v.length-1]:[v.length-1,...(v.length-1-mx>1/w*40?[mx]:[])]);
+  el.innerHTML=rows.map((r,i)=>{const x=i*w+(w-bw)/2,y=Y(Math.max(v[i],0)),h=Math.max(1,Math.abs(Y(v[i])-Y(0))),q=Math.min(4,h);return `<g><title>${E(r[0])}: ${fmt(r[1])}</title><rect x="${i*w}" y="0" width="${w}" height="${H-b}" fill="transparent"/><path d="${v[i]>=0?`M${x} ${y+h}V${y+q}q0-${q} ${q}-${q}h${bw-2*q}q${q} 0 ${q} ${q}V${y+h}Z`:`M${x} ${y}V${y+h-q}q0 ${q} ${q} ${q}h${bw-2*q}q${q} 0 ${q}-${q}V${y}Z`}" fill="${v[i]<0?'var(--down)':'var(--blue)'}"/>${L.has(i)?`<text class="k" x="${Math.min(W-16,Math.max(16,x+bw/2))}" y="${v[i]>=0?y-5:y+h+14}" text-anchor="middle">${fmt(r[1])}</text>`:''}${(rows.length-1-i)%ev===0?`<text x="${Math.min(W-20,Math.max(18,x+bw/2))}" y="${H-6}" text-anchor="middle">${E(r[2]??r[0])}</text>`:''}</g>`}).join('')+`<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--dim)"/>`+(o.ref?`<line x1="0" x2="${W}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="var(--dim)" stroke-width="1.5" stroke-dasharray="6 4"/>`:'');
+}
+function histo(){
+  const h=A.value.hist,el=$('hist'),W=el.clientWidth;if(!W)return;if(!h){el.innerHTML='';return}
+  const H=210,n=h.bins.length,mx=Math.max(...h.bins),lo=Math.min(h.lo,A.price),hi=Math.max(h.hi,A.price),sp=(hi-lo)*1.06,l=lo-(hi-lo)*.03,X=(v)=>(v-l)/sp*W,bw=X(h.lo+(h.hi-h.lo)/n)-X(h.lo);
+  const xp=X(A.price),an=xp>W*.7?'end':xp<W*.3?'start':'middle';
+  el.innerHTML=h.bins.map((b,i)=>{const c=h.lo+(h.hi-h.lo)*(i+.5)/n,k=b/mx*(H-62);return `<rect x="${X(c)-bw/2+.5}" y="${H-28-k}" width="${Math.max(1,bw-1)}" height="${k}" fill="var(--blue)" opacity="${c>=A.value.low&&c<=A.value.high?1:.4}"/>`}).join('')+`<line x1="0" x2="${W}" y1="${H-28}" y2="${H-28}" stroke="var(--dim)"/><line x1="${xp}" x2="${xp}" y1="22" y2="${H-28}" stroke="var(--red)" stroke-width="2"/><text class="k" x="${xp}" y="15" text-anchor="${an}">Giá hiện tại ${N(A.price)}</text>`+nice(l,l+sp,Math.max(2,W/130)).map((v)=>`<text x="${Math.min(W-26,Math.max(26,X(v)))}" y="${H-9}" text-anchor="middle">${N(v)}</text>`).join('');
+}
+function draw(){if(!A)return;chart();histo();const q=A.quarters.map((r)=>[r[0],r]),s=(p)=>A.annual?p.slice(4):'Q'+p.replace('Q','').replace('/20','/');for(const x of document.querySelectorAll('.per'))x.textContent=A.annual?'năm':'quý';
+  cols('rev',q.map(([p,r])=>[p,r[1]==null?null:r[1]/1e9,s(p)]),(x)=>N(x));cols('ni',q.map(([p,r])=>[p,r[2]==null?null:r[2]/1e9,s(p)]),(x)=>N(x));cols('yr',C.byYear.map((r)=>[r[0],r[1]*100]),(x)=>N(x)+'%',{all:1,ext:1})}
+
+// Tìm theo mã hoặc tên. Bàn phím Telex đổi GAS thành GÁ, GEX thành GẼ, nên phải đổi ngược về chữ đã gõ.
+const plain=(t)=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toUpperCase().trim();
+const TONE={'\u0301':'S','\u0300':'F','\u0309':'R','\u0303':'X','\u0323':'J'};
+const typed=(t)=>t.normalize('NFD').toUpperCase().replace(/Đ/g,'DD').replace(/([AEOU])([\u0300-\u036f]+)/g,(_,c,m)=>c+(m.includes('\u0302')?c:/[\u0306\u031b]/.test(m)?'W':'')+[...m].map((x)=>TONE[x]||'').join('')).replace(/([IY])([\u0300-\u036f]+)/g,(_,c,m)=>c+[...m].map((x)=>TONE[x]||'').join('')).trim();
+const BRAND={VNM:'Vinamilk',VCB:'Vietcombank',CTG:'Vietinbank',BID:'BIDV',TCB:'Techcombank',VPB:'VPBank',MBB:'MBBank MB Bank',STB:'Sacombank',HDB:'HDBank',TPB:'TPBank',EIB:'Eximbank',LPB:'LPBank',MWG:'Thế giới di động Điện máy xanh',VIC:'Vingroup',VHM:'Vinhomes',VRE:'Vincom',VJC:'Vietjet',HVN:'Vietnam Airlines',GAS:'PV Gas',SAB:'Sabeco',PLX:'Petrolimex',FRT:'FPT Retail Long Châu',MSN:'Masan'};
+let names=[],pick=-1;
+const find=(t)=>{const c=typed(t),q=plain(t);if(!q)return [];const by=[[],[],[]];for(const r of names){const k=r[0]===c?0:r[0].startsWith(c)||r[0].startsWith(q)?1:q.length>1&&(' '+r[2]).includes(' '+q)?2:-1;if(k>=0)by[k].push(r)}return by.flat().slice(0,6)};
+const sug=(l)=>{pick=-1;$('sug').hidden=!l.length;$('code').setAttribute('aria-expanded',!!l.length);$('code').removeAttribute('aria-activedescendant');$('sug').innerHTML=l.map((r,i)=>`<li role="option" id="o${i}" aria-selected="false"><button type="button" tabindex="-1" data-s="${E(r[0])}"><b>${E(r[0])}</b><span>${E(r[1])}${r[3]?' <span class="dim">UPCoM</span>':''}</span></button></li>`).join('')};
+const go=(s)=>{sug([]);$('code').blur();scrollTo(0,0);run(s)};
+$('f').addEventListener('submit',(e)=>{e.preventDefault();const t=$('code').value,c=typed(t),l=find(t),b=$('sug').querySelectorAll('button')[pick];go(b?b.dataset.s:/^[A-Z0-9]{3}$/.test(c)&&(!l.length||l[0][0]===c)?c:l[0]?.[0]||c)});
+$('code').addEventListener('input',()=>sug(find($('code').value)));
+$('code').addEventListener('keydown',(e)=>{const l=[...$('sug').children];if(e.key==='Escape')sug([]);if(!l.length||!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();pick=(pick+(e.key==='ArrowDown'?1:-1)+l.length)%l.length;l.forEach((x,i)=>x.setAttribute('aria-selected',i===pick));$('code').setAttribute('aria-activedescendant','o'+pick)});
+$('sug').addEventListener('pointerdown',(e)=>e.preventDefault());
+$('sug').addEventListener('click',(e)=>{const s=e.target.closest('button')?.dataset.s;if(s)go(s)});
+$('code').addEventListener('blur',()=>sug([]));
+$('again').addEventListener('click',()=>A&&run(A.symbol));
+$('tabs').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;$('out').dataset.tab=b.dataset.t;for(const x of $('tabs').children)x.setAttribute('aria-current',x===b);document.body.dataset.tab=b.dataset.t;scrollTo(0,0);draw()});
+$('nohint').addEventListener('click',()=>{$('install').hidden=true;store.set('nohint',1)});
+// Mở lại app sau hơn 5 phút thì tự lấy giá mới.
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!SNAP&&A&&document.activeElement!==$('code')&&!$('out').hasAttribute('aria-busy')&&Date.now()-Date.parse(A.fetchedAt)>3e5)run(A.symbol)});
+$('recent').addEventListener('click',(e)=>{const s=e.target.dataset?.s;if(s)go(s)});
+$('rng').addEventListener('click',(e)=>{const r=+e.target.dataset?.r;if(r){range=r;for(const b of $('rng').children)b.setAttribute('aria-pressed',+b.dataset.r===r);chart()}});
+for(const i of ['cap','risk'])$(i).addEventListener('input',()=>A&&size());
+$('ch').addEventListener('pointermove',hover);$('ch').addEventListener('pointerdown',hover);$('ch').addEventListener('pointerleave',leave);
+$('code').addEventListener('focus',()=>$('code').select());
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&(h!==A?.symbol||$('out').hidden))run(h)});
+addEventListener('online',()=>{if(A?.saved)run(A.symbol)});
+const ro=new ResizeObserver(draw);ro.observe($('ch'));
+const boot=async(st)=>{
+  const k=store.get('calc');if(k){$('cap').value=k[0];$('risk').value=k[1]}if(st?.r)range=st.r;
+  try{const [c,m]=await Promise.all(SNAP?[getJ('snap/_calib.json'),getJ('snap/_meta.json')]:[getJ('data/calibration.json'),getJ('data/symbols.json').then((symbols)=>({symbols}))]);C=c;M=m;names=m.symbols.map((x)=>[x[0],x[1],plain(x[1]+' '+(BRAND[x[0]]||'')),x[3]==='U'||x[2]==='U']);recent(store.get('recent')||['VCB','HPG','VNM'])}catch(e){say('Không tải được dữ liệu của app: '+e.message);return}
+  run(/^[A-Za-z0-9]{3}$/.test(location.hash.slice(1))?location.hash.slice(1):st?.s||(store.get('recent')||[])[0]||'FPT');
+};
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+$('install').hidden=SNAP||!ios||installed||!!store.get('nohint');
+if(!SNAP&&!API&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.claude?.hot?.snapshot?.(()=>({s:A?.symbol,r:range}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
