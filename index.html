@@ -28,7 +28,7 @@ input{font:600 16px Inter,sans-serif;height:46px;padding:0 14px;border:1.5px sol
 button{font:600 16px Inter,sans-serif;height:46px;padding:0 20px;border:0;border-radius:3px;background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap;flex:none}
 button.q{height:44px;padding:0 12px;background:none;color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#state{font-size:14px;color:var(--dim)}#recent{display:flex;margin-left:-12px}
+#state,#auto{font-size:14px;color:var(--dim)}#recent{display:flex;margin-left:-12px}
 #tabs{display:none}#install{background:var(--panel2);padding:14px max(4vw,16px)}#install .in{display:flex;gap:6px 14px;align-items:center;justify-content:space-between;font-size:15px}
 .top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0;background:var(--panel)}
 .read{background:#0d0f10;color:#fff;padding:clamp(24px,3.2vw,44px) max(4vw,16px);display:flex;flex-direction:column;gap:18px;justify-content:space-between}
@@ -78,7 +78,7 @@ body[data-tab]:not([data-tab=tong]) #install,#out[data-tab=tong] section:not(.t-
 <body>
 <header><div class="in"><h1>Định giá cổ phiếu Việt Nam</h1>
 <form id="f" role="search"><input id="code" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" placeholder="Nhập mã hoặc tên công ty" aria-label="Mã cổ phiếu hoặc tên công ty" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list"><button>Định giá</button><ul id="sug" role="listbox" aria-label="Gợi ý" hidden></ul></form></div></header>
-<div class="sub"><div class="in"><nav id="recent" aria-label="Mã xem gần đây"></nav><button class="q live" id="again" type="button" hidden>Cập nhật</button><span id="state" role="status"></span></div></div>
+<div class="sub"><div class="in"><nav id="recent" aria-label="Mã xem gần đây"></nav><button class="q live" id="again" type="button" hidden>Cập nhật</button><span id="state" role="status"></span><span id="auto" class="dim" hidden></span></div></div>
 <div id="install" hidden><div class="in"><p><b style="font-weight:600">Cài lên iPhone:</b> bấm nút Chia sẻ của Safari, chọn “Thêm vào Màn hình chính”, rồi bấm Thêm.</p><button class="q" type="button" id="nohint">Ẩn</button></div></div>
 <main>
 <div class="band" id="msgb" hidden><p class="in" id="msg" role="status"></p></div>
@@ -104,7 +104,7 @@ body[data-tab]:not([data-tab=tong]) #install,#out[data-tab=tong] section:not(.t-
 <section class="band t-dn"><div class="in stack2"><h2>Chỉ báo kỹ thuật</h2><p>Dùng để chọn thời điểm, không dùng để định giá. Trong kiểm định, mốc trung bình 200 phiên giúp tăng tỷ lệ thắng của nhóm rẻ và tốt; các chỉ báo còn lại để tham khảo.</p><div class="scroll"><table id="tech"></table></div></div></section>
 </div></main>
 <nav id="tabs" aria-label="Phần nội dung"><button type="button" data-t="tong" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9M20 6h-5M20 6v5M3 21h18"/></svg>Tổng quan</button><button type="button" data-t="mua" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M3 5l1.2 1.2L6.5 4M3 12l1.2 1.2L6.5 11M3 19l1.2 1.2L6.5 18"/></svg>Kế hoạch</button><button type="button" data-t="gia" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/></svg>Định giá</button><button type="button" data-t="thang" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9zM16 3.5a9 9 0 0 1 4.5 4.5H16z"/></svg>Tỷ lệ thắng</button><button type="button" data-t="dn" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7.5 8h3M7.5 12h3M7.5 16h3"/></svg>Công ty</button></nav>
-<footer class="band"><div class="in"><p>Nguồn: giá lịch sử từ VNDirect; báo cáo tài chính, sự kiện quyền, bảng giá và khối ngoại từ CafeF. Tham số: lợi suất trái phiếu 10 năm 4,4%, phần bù rủi ro 8,13%, tăng trưởng dài hạn 5%.</p><p>Hạn chế của kiểm định: nguồn không còn giá của các mã đã ngừng giao dịch, nên tỷ lệ thắng thực tế có thể thấp hơn; 12 năm chỉ gồm vài chu kỳ thị trường. Kết quả là ước tính để tham khảo, không phải cam kết lợi nhuận. Bạn tự quyết định và tự chịu rủi ro khi đầu tư.</p></div></footer>
+<footer class="band"><div class="in"><p>Nguồn: giá lịch sử từ VNDirect; báo cáo tài chính, sự kiện quyền, bảng giá và khối ngoại từ CafeF. Tham số: lợi suất trái phiếu 10 năm 4,4%, phần bù rủi ro 8,13%, tăng trưởng dài hạn 5%.</p><p id="ref" hidden></p><p>Hạn chế của kiểm định: nguồn không còn giá của các mã đã ngừng giao dịch, nên tỷ lệ thắng thực tế có thể thấp hơn; 12 năm chỉ gồm vài chu kỳ thị trường. Kết quả là ước tính để tham khảo, không phải cam kết lợi nhuận. Bạn tự quyết định và tự chịu rủi ro khi đầu tư.</p></div></footer>
 <script>
 {
 const $=(i)=>document.getElementById(i),SNAP=document.documentElement.dataset.mode==='snapshot',API=!SNAP&&['localhost','127.0.0.1'].includes(location.hostname);
@@ -115,11 +115,14 @@ const store={get:(k)=>{try{return JSON.parse(localStorage.getItem('dgcp.'+k))}ca
 let A=null,C=null,M={},range=1250,busy=0;const packs={};
 const getJ=async(u)=>{const r=await fetch(u),j=await r.json().catch(()=>null);if(!r.ok)throw Error(j?.error||'Không tải được dữ liệu ('+r.status+').');return j};
 // Trên điện thoại, app tự lấy dữ liệu và tự tính; trên máy tính thì nhờ máy chủ cục bộ.
-let engine=null;
+let engine=null,engineAt=0;
+const setRef=(calib,symbols)=>{C=calib;names=symbols.map((x)=>[x[0],x[1],plain(x[1]+' '+(BRAND[x[0]]||'')),x[3]==='U'||x[2]==='U'])};
 const live=async(code)=>{
   if(API)return getJ('/api/analyze?symbol='+code);
   if(navigator.onLine===false)throw Object.assign(Error('Không có kết nối mạng.'),{net:1});
-  engine||=Promise.all([import('./lib/live.js'),...['peers','calibration','symbols'].map((f)=>getJ(`data/${f}.json`))]).then(([m,peers,calib,symbols])=>({m,go:m.createLive({peers,calib,symbols})}));
+  if(Date.now()-engineAt>216e5)engine=null; // danh sách mã và bội số ngành đổi mỗi ngày, nên quá 6 giờ thì tải lại
+  if(!engine)engineAt=Date.now();
+  engine||=Promise.all([import('./lib/live.js'),...['peers','calibration','symbols'].map((f)=>getJ(`data/${f}.json`))]).then(([m,peers,calib,symbols])=>{setRef(calib,symbols);$('ref').hidden=false;$('ref').textContent=`Danh sách mã và bội số ngành tính tới ${dt(peers.date)}, tự làm mới sau mỗi ngày giao dịch. Tỷ lệ thắng đo tới ${dt(calib.built)}.`;return {m,go:m.createLive({peers,calib,symbols})}});
   const e=await engine.catch((x)=>{engine=null;throw Object.assign(x,{net:1})});
   return e.go(code).catch((x)=>{throw e.m.isNetworkError(x)?Object.assign(Error('Không lấy được dữ liệu từ VNDirect hoặc CafeF. Kiểm tra mạng rồi thử lại.'),{net:1}):x});
 };
@@ -141,7 +144,28 @@ async function run(code){
     say('');show(a);
     const r=[code,...(store.get('recent')||['VCB','HPG','VNM']).filter((x)=>x!==code)].slice(0,5);store.set('recent',r);recent(r);
   }catch(e){if(my===busy){const has=A?.symbol===code;if(has&&!SNAP){A.saved=1;status()}say((e.message||'Có lỗi khi tải dữ liệu.')+(has&&!SNAP?' Đang hiện bản đã lưu trên máy.':''));if(!has)$('out').hidden=true}}
-  finally{if(my===busy)$('out').removeAttribute('aria-busy')}
+  finally{if(my===busy){$('out').removeAttribute('aria-busy');clearTimeout(later);later=setTimeout(daily,1500)}}
+}
+// Tự làm mới các mã đã xem khi có phiên mới. iPhone không cho app web chạy ngầm, nên việc này diễn ra lúc app đang mở.
+let later=0,working=false;const tried=new Set();
+/** Thời điểm chốt dữ liệu của phiên gần nhất: 15:15 giờ Việt Nam, thứ Hai đến thứ Sáu. */
+const lastClose=(now=Date.now())=>{const off=(15.25-7)*36e5;let t=Math.floor((now-off)/864e5);while([0,6].includes(new Date(t*864e5).getUTCDay()))t--;return t*864e5+off};
+const wait=(ms)=>new Promise((r)=>setTimeout(r,ms)),idle=()=>!document.hidden&&navigator.onLine!==false;
+async function daily(){
+  if(SNAP||working||!idle())return;
+  const cut=lastClose(),old=(store.get('kept')||[]).filter((c)=>c!==A?.symbol&&!tried.has(c+cut)&&!(Date.parse(store.get('a.'+c)?.fetchedAt)>=cut));
+  if(!old.length)return;
+  working=true;let n=0;const el=$('auto');
+  try{
+    for(const c of old){
+      while($('out').hasAttribute('aria-busy'))await wait(500);
+      if(!idle())break;
+      el.hidden=false;el.textContent=`Đang tự cập nhật các mã đã xem, ${n+1}/${old.length}`;
+      try{const a=await live(c);if(store.get('a.'+c))store.set('a.'+c,a);n++}catch(e){if(e.net)break}
+      tried.add(c+cut);
+      await wait(300);
+    }
+  }finally{working=false;el.hidden=!n;if(n)el.textContent=`Đã tự cập nhật ${n} mã đã xem`}
 }
 const clock=(t)=>{const d=new Date(t),z=(x)=>String(x).padStart(2,'0');return `${z(d.getHours())}:${z(d.getMinutes())} ngày ${z(d.getDate())}/${z(d.getMonth()+1)}`};
 const status=()=>{const a=A;$('again').hidden=SNAP;$('state').textContent=SNAP?`Bản chụp dữ liệu lúc ${M.at||dt(a.date)}, không tự cập nhật`:`${a.symbol} ${D(a.price)}, ${a.saved?'bản lưu ':''}lúc ${clock(a.fetchedAt)}`};
@@ -254,6 +278,12 @@ $('code').addEventListener('blur',()=>sug([]));
 $('again').addEventListener('click',()=>A&&run(A.symbol));
 $('tabs').addEventListener('click',(e)=>{const b=e.target.closest('button');if(!b)return;$('out').dataset.tab=b.dataset.t;for(const x of $('tabs').children)x.setAttribute('aria-current',x===b);document.body.dataset.tab=b.dataset.t;scrollTo(0,0);draw()});
 $('nohint').addEventListener('click',()=>{$('install').hidden=true;store.set('nohint',1)});
+// App để mở qua giờ đóng cửa thì tự lấy số liệu của phiên vừa xong.
+setInterval(()=>{
+  if(SNAP||!A||!idle()||document.activeElement===$('code')||$('out').hasAttribute('aria-busy'))return;
+  const k=A.symbol+lastClose();
+  if(Date.parse(A.fetchedAt)<lastClose()&&!tried.has(k)){tried.add(k);run(A.symbol)}else daily();
+},6e4);
 // Mở lại app sau hơn 5 phút thì tự lấy giá mới.
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!SNAP&&A&&document.activeElement!==$('code')&&!$('out').hasAttribute('aria-busy')&&Date.now()-Date.parse(A.fetchedAt)>3e5)run(A.symbol)});
 $('recent').addEventListener('click',(e)=>{const s=e.target.dataset?.s;if(s)go(s)});
@@ -266,7 +296,7 @@ addEventListener('online',()=>{if(A?.saved)run(A.symbol)});
 const ro=new ResizeObserver(draw);ro.observe($('ch'));
 const boot=async(st)=>{
   const k=store.get('calc');if(k){$('cap').value=k[0];$('risk').value=k[1]}if(st?.r)range=st.r;
-  try{const [c,m]=await Promise.all(SNAP?[getJ('snap/_calib.json'),getJ('snap/_meta.json')]:[getJ('data/calibration.json'),getJ('data/symbols.json').then((symbols)=>({symbols}))]);C=c;M=m;names=m.symbols.map((x)=>[x[0],x[1],plain(x[1]+' '+(BRAND[x[0]]||'')),x[3]==='U'||x[2]==='U']);recent(store.get('recent')||['VCB','HPG','VNM'])}catch(e){say('Không tải được dữ liệu của app: '+e.message);return}
+  try{const [c,m]=await Promise.all(SNAP?[getJ('snap/_calib.json'),getJ('snap/_meta.json')]:[getJ('data/calibration.json'),getJ('data/symbols.json').then((symbols)=>({symbols}))]);M=m;setRef(c,m.symbols);recent(store.get('recent')||['VCB','HPG','VNM'])}catch(e){say('Không tải được dữ liệu của app: '+e.message);return}
   run(/^[A-Za-z0-9]{3}$/.test(location.hash.slice(1))?location.hash.slice(1):st?.s||(store.get('recent')||[])[0]||'FPT');
 };
 const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1),installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches;

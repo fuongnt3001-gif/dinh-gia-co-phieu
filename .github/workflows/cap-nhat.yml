@@ -1,0 +1,76 @@
+name: Cập nhật hằng ngày
+on:
+  schedule:
+    - cron: '17 10 * * 1-5' # 17:17 giờ Việt Nam, thứ Hai đến thứ Sáu, sau khi đóng cửa
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: Chạy lại dù chưa có phiên mới
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: cap-nhat
+  cancel-in-progress: false
+jobs:
+  du-lieu:
+    name: Làm mới danh sách mã và bội số ngành
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
+        with:
+          path: dem.json.gz
+          key: bao-cao-${{ github.run_id }}
+          restore-keys: bao-cao-
+      - name: Tải và tính lại
+        env:
+          FORCE: ${{ inputs.ep && '1' || '' }}
+        run: node scripts/daily.mjs dem.json.gz
+      - name: Lưu dữ liệu mới
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Không có gì mới."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Cập nhật dữ liệu $(TZ=Asia/Ho_Chi_Minh date +%d/%m/%Y)"
+          git pull -q --rebase
+          git push -q
+  dang-trang:
+    name: Đăng lên GitHub Pages
+    needs: du-lieu
+    if: ${{ !cancelled() && (github.event_name == 'push' || needs.du-lieu.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - id: pages
+        name: Xem Pages đang bật kiểu nào
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          kieu=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type 2>/dev/null) || kieu=tat
+          echo "kieu=$kieu" >> "$GITHUB_OUTPUT"
+          if [ "$kieu" = tat ]; then echo "::warning::Chưa bật GitHub Pages: vào Settings > Pages, mục Source chọn GitHub Actions."; fi
+          if [ "$kieu" = legacy ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent; fi
+          mkdir trang && cp -r index.html sw.js manifest.webmanifest data icons lib providers trang/
+      - if: steps.pages.outputs.kieu == 'workflow'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: trang
+      - if: steps.pages.outputs.kieu == 'workflow'
+        uses: actions/deploy-pages@v5
