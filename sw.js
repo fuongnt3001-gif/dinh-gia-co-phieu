@@ -1,5 +1,5 @@
 // Giữ sẵn vỏ app trên máy để mở được khi mất mạng. Dữ liệu cổ phiếu luôn đi thẳng tới VNDirect và CafeF, không lưu ở đây.
-const CACHE = 'dgcp-3';
+const CACHE = 'dgcp-4';
 const SHELL = [
   './', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'data/calibration.json', 'data/peers.json', 'data/symbols.json',
